@@ -6,7 +6,7 @@ import gleam/order
 import gleam/string
 import simplifile
 
-fn by_reverse_frequency(a: #(Int, Int), b: #(Int, Int)) {
+pub fn order_by_reverse_frequency(a: #(Int, Int), b: #(Int, Int)) {
   case a, b {
     #(_a_id, a_count), #(_b_id, b_count) if a_count > b_count -> order.Lt
     #(_a_id, a_count), #(_b_id, b_count) if a_count < b_count -> order.Gt
@@ -14,11 +14,22 @@ fn by_reverse_frequency(a: #(Int, Int), b: #(Int, Int)) {
   }
 }
 
-pub fn most_common_ids(ids: List(Int)) {
+pub fn order_by_frequency(a: #(Int, Int), b: #(Int, Int)) {
+  case a, b {
+    #(_a_id, a_count), #(_b_id, b_count) if a_count < b_count -> order.Lt
+    #(_a_id, a_count), #(_b_id, b_count) if a_count > b_count -> order.Gt
+    _, _ -> order.Eq
+  }
+}
+
+pub fn most_common_ids(
+  ids: List(Int),
+  sort_fn: fn(#(Int, Int), #(Int, Int)) -> order.Order,
+) {
   ids
   |> count_occurrence(dict.new())
   |> dict.to_list()
-  |> list.sort(by_reverse_frequency)
+  |> list.sort(sort_fn)
 }
 
 fn increment_count(maybe_val: option.Option(Int)) {
