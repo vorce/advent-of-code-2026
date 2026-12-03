@@ -1,7 +1,6 @@
 import day2
 import gleam/int
 import gleam/io
-import gleam/list
 import gleeunit
 import simplifile
 
